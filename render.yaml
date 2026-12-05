@@ -1,0 +1,20 @@
+# Render Blueprint — Islands & Snow Concierge (free tier)
+# Deploy: push this repo to GitHub, then in Render Dashboard → New → Blueprint → pick the repo.
+# Render reads this file and creates the web service automatically. No code changes needed.
+services:
+  - type: web
+    name: islands-snow-concierge
+    env: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      # Optional: set GEMINI_API_KEY in the Render dashboard (Environment tab)
+      # after the service is created. Without it the app runs in labelled demo mode.
+      # - key: GEMINI_API_KEY
+      #   sync: false
+    healthCheckPath: /api/trips

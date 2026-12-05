@@ -1,0 +1,1 @@
+{"description":"Islands & Snow Concierge — AI travel agent with tools (Zyrelyx Global AI Hackathon)","engines":{"node":">=18"},"license":"MIT","main":"server.js","name":"islands-snow-concierge","scripts":{"start":"node server.js","test":"node test.js"},"version":"1.0.0"}

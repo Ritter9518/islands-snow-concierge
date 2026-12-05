@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Islands &amp; Snow Concierge — AI travel agent</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏝️</text></svg>">
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:32px auto;padding:0 16px;color:#122}
+#log{border:1px solid #cbd5e1;border-radius:12px;padding:12px;min-height:220px;background:#f8fafc}
+.msg{margin:8px 0;padding:8px 12px;border-radius:10px}.u{background:#dbeafe;text-align:right}.a{background:#fff;border:1px solid #e2e8f0}
+.badge{font-size:12px;color:#64748b}.row{display:flex;gap:8px;margin-top:12px}
+input{flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:10px}button{padding:10px 16px;border:0;border-radius:10px;background:#0f766e;color:#fff;cursor:pointer}
+.chips button{background:#e0f2fe;color:#075985;margin:4px 4px 0 0}</style></head>
+<body>
+<h1>🏝️❄️ Islands &amp; Snow Concierge</h1>
+<p class="badge">AI travel agent — asks tools, never invents prices. <span id="mode"></span></p>
+<div id="log"></div>
+<div class="chips">
+<button data-q="Show me an aurora trip">Aurora trip</button>
+<button data-q="How much is the Maldives picker for 2 people?">Maldives price</button>
+<button data-q="Georgia itinerary">Georgia itinerary</button>
+<button data-q="Is the Iceland Ring Road trip available in February?">Iceland availability</button>
+</div>
+<div class="row"><input id="in" placeholder="Ask about a trip, a price, an itinerary…" autocomplete="off">
+<button id="send">Send</button></div>
+<script>
+const log=document.getElementById('log'),inp=document.getElementById('in');
+function add(t,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+async function ask(q){add(q,'u');inp.value='';const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});const j=await r.json();
+document.getElementById('mode').textContent='mode: '+j.mode+' · llm: '+j.llm;
+add((j.answer||j.error||'(no reply)')+(j.trace&&j.trace.length?'\n\n[tools used: '+j.trace.map(t=>t.tool).join(' → ')+']':''),'a')}
+document.getElementById('send').onclick=()=>inp.value.trim()&&ask(inp.value.trim());
+inp.onkeydown=e=>{if(e.key==='Enter')document.getElementById('send').click()};
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>ask(b.dataset.q));
+add('Hi! I can search trips, quote prices, outline itineraries and check availability. What kind of trip are you dreaming of?','a');
+</script></body></html>
